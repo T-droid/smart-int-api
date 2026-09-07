@@ -1,0 +1,45 @@
+:root {
+  --primary: #b71c1c;
+  --primary-dark: #8e1414;
+  --primary-soft: #fdecea;
+  --success: #1b7f3b;
+  --success-soft: #e6f4ea;
+  --warning: #9a6700;
+  --warning-soft: #fff8e1;
+  --danger: #b3261e;
+  --danger-soft: #fdecea;
+  --info: #0b57a4;
+  --info-soft: #e8f1fb;
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d5dbe1;
+  --bg: #f4f6f8;
+  --surface: #fff;
+
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+h1, h2, h3 { margin: 0 0 0.75rem; line-height: 1.25; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 0.95rem; margin-top: 1.25rem; }
+p { margin: 0 0 0.75rem; }
+button { font: inherit; cursor: pointer; }
+input { font: inherit; color: inherit; }
+
+/* Print: hide the app chrome; the invoice owns its own layout (invoice.css). */
+@media print {
+  .app-header,
+  .tab-bar,
+  .stepper,
+  .card,
+  .banner,
+  .btn-row {
+    display: none !important;
+  }
+  .app-main { padding: 0; max-width: none; }
+}

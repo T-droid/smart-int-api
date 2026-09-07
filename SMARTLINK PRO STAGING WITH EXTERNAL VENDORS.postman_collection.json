@@ -1,0 +1,925 @@
+{
+  "info": {
+    "_postman_id": "2ef08172-96a2-4dd8-8884-28649cdbccdd",
+    "name": "SMARTLINK PRO STAGING WITH EXTERNAL VENDORS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "27639885"
+  },
+  "item": [
+    {
+      "name": "Generate Token",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "provider-api",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "ccUyb6vS4S8nxfbKPCrN",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Provider-key",
+            "value": "SKSP_3194",
+            "type": "text"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "<en, ar, fr>",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "CHARLESKIUNYU421@GMAIL.COM",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "$2a$10$pQ1sHhuy6N/7RFw6ql72reP9EDiXVos3u3sLs4dl5PSnbwDog20r.",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "$2a$10$pQ1sHhuy6N/7RFw6ql72re3HZycIAP2Wp4vFwwI8FBd9LRCQAoLiy",
+              "type": "text",
+              "uuid": "97082e32-7331-4da8-a681-f7044fba2d85",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "$2a$10$pQ1sHhuy6N/7RFw6ql72re.48mu7YN.cp2CgSU32w0jcaG5vDt1oW",
+              "type": "text",
+              "uuid": "6b8dc5e9-820e-450f-8d52-7a6ea34568d6",
+              "disabled": true
+            },
+            {
+              "key": "password",
+              "value": "$2a$10$pQ1sHhuy6N/7RFw6ql72rebGH0vm7wt0WTEVnOhKEhukqsUVbmj4W",
+              "type": "text",
+              "uuid": "05ed2e30-5b1f-4265-8f73-0a3ab7cc3a87"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/oauth/token",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "oauth",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch Visits",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "d09a0e7a-bb03-408f-bec3-e7810ddf0c17",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        },
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/visit?patientNumber=TEST0611&sessionStatus=PENDING",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "visit"
+          ],
+          "query": [
+            {
+              "key": "patientNumber",
+              "value": "TEST0611"
+            },
+            {
+              "key": "sessionStatus",
+              "value": "PENDING"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Merging Visit & visit ID",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "provider-key",
+            "value": "SKSP_3194",
+            "type": "text"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "<en, ar, fr>",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "default"
+            },
+            {
+              "key": "username",
+              "value": "kutrrh",
+              "type": "default"
+            },
+            {
+              "key": "password",
+              "value": "P@55w0rd",
+              "type": "default"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/visit/7941/visit-number/404",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "visit",
+            "7941",
+            "visit-number",
+            "404"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancelling Endpoint",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "default"
+            },
+            {
+              "key": "username",
+              "value": "kutrrh",
+              "type": "default"
+            },
+            {
+              "key": "password",
+              "value": "P@55w0rd",
+              "type": "default"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/visit/100757/visit-number/OPV-4295-1",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "visit",
+            "100757",
+            "visit-number",
+            "OPV-4295-1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Member details",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/member?PatientNumber=INTEGTEST1234&sessionId=7941",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "member"
+          ],
+          "query": [
+            {
+              "key": "PatientNumber",
+              "value": "INTEGTEST1234"
+            },
+            {
+              "key": "sessionId",
+              "value": "7941"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Copay",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/copayment?benefitId=293906&providerKey=SKSP_6122&visitNumber=9878",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "copayment"
+          ],
+          "query": [
+            {
+              "key": "benefitId",
+              "value": "293906"
+            },
+            {
+              "key": "providerKey",
+              "value": "SKSP_6122"
+            },
+            {
+              "key": "visitNumber",
+              "value": "9878"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Upload Claim(Invoice)",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "442e0691-c8fe-4664-94fc-6ae19723e741",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "provider-key",
+            "value": "SKSP_3194",
+            "type": "text"
+          },
+          {
+            "key": "Accept-Language",
+            "value": "<en, ar, fr>",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"claim_code\": \"PRE-834\",\r\n  \"payer_code\": \"19190\",\r\n  \"payer_name\": \"AAR INSURANCE\",\r\n  \"medicalaid_code\": \"SAMPLEA\",\r\n  \"amount\": 600,\r\n  \"gross_amount\": 900,\r\n  \"batch_number\": \"batch4\",\r\n  \"dispatch_date\": \"2022-09-21 00:00:00\",\r\n  \"patient_number\": \"TEST\",\r\n  \"patient_name\": \"JOSEPH MAINA\",\r\n  \"location_code\": \"PHAR1\",\r\n  \"location_name\": \"PHARMACY1\",\r\n  \"scheme_code\": \"SAMPLEX2\",\r\n  \"scheme_name\": \"SAMPLE SCHEME\",\r\n  \"member_number\": \"QASAMPLE1-00\",\r\n  \"visit_number\": \"TEST123\",\r\n  \"session_id\": 128294964,\r\n  \"visit_start\": \"2022-09-21 00:00:00\",\r\n  \"visit_end\": \"2022-09-21 00:00:00\",\r\n  \"currency\": \"KES\",\r\n  \"doctor_name\": \"DR. Omondi\",\r\n  \"sp_id\": 569,\r\n  \"diagnosis\": [\r\n    {\r\n      \"code\": \"A01.3\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Paratyphoid fever C\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"K02.4\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Odontoclasia\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"A06.1\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Chronic intestinal amoebiasis \",\r\n      \"is_primary\": true\r\n    }\r\n  ],\r\n  \"pre_authorization\": [\r\n    {\r\n      \"code\": \"P41110SAMPLEX2\",\r\n      \"amount\": 5000,\r\n      \"authorized_by\": \"Esther\",\r\n      \"message\": \"Authorized up to 5000 by Esther\"\r\n    }\r\n  ],\r\n  \"admission\": {\r\n    \"additional_info\": \"string\",\r\n    \"admission_date\": \"2021-01-01 00:00:00\",\r\n    \"admission_number\": \"string\",\r\n    \"discharge_date\": \"2021-01-01 00:00:00\",\r\n    \"discharge_summary\": \"string\"\r\n  },\r\n  \"invoices\": [\r\n    {\r\n      \"amount\": 600,\r\n      \"gross_amount\": 900,\r\n      \"invoice_date\": \"2022-02-16 00:00:00\",\r\n      \"invoice_number\": \"INV27API.14.9\",\r\n      \"invoice_ref_number\": \"INV27API.14.9\",\r\n      \"etims_number\": \"KRA123400000000000880000000009\",\r\n      \"etims_qrcode\": \"KRA00000000000000001\",\r\n      \"lines\": [\r\n    \r\n        {\r\n          \"additional_info\": \"string\",\r\n          \"amount\": 200,\r\n          \"charge_date\": \"2021-01-01\",\r\n          \"charge_time\": \"10:00:05\",\r\n          \"item_code\": \"LAB-058944\",\r\n          \"item_name\": \"Malaria Rapid  Test\",\r\n          \"pre_authorization_code\": \"P41110SAMPLEX2\",\r\n          \"quantity\": 1,\r\n          \"service_group\": \"Laboratory\",\r\n          \"unit_price\": 200\r\n        }\r\n      ],\r\n      \"payment_modifiers\": [],\r\n       \"pool_number\": \"1\",\r\n      \"service_type\": \"Outpatient\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/claims?patientNumber=TEST-PRO2&sessionId=4876",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "claims"
+          ],
+          "query": [
+            {
+              "key": "patientNumber",
+              "value": "TEST-PRO2"
+            },
+            {
+              "key": "sessionId",
+              "value": "4876"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Claim status(confirm claim status)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"claim_code\":\"Invoce134\",\r\n   \"payer_code\":\"19190\",\r\n   \"payer_name\":\"AAR INSURANCE\",\r\n   \"medicalaid_code\":\"SAMPLE\",\r\n   \"amount\":600,\r\n   \"gross_amount\":900,\r\n   \"batch_number\":\"batch4\",\r\n   \"dispatch_date\":\"2022-09-21 00:00:00\",\r\n   \"patient_number\":\"3025\",\r\n   \"patient_name\":\"JOSEPH MAINA\",\r\n   \"location_code\":\"PHAR1\",\r\n   \"location_name\":\"PHARMACY1\",\r\n   \"scheme_code\":\"SAMPLEX2\",\r\n   \"scheme_name\":\"SAMPLE SCHEME\",\r\n   \"member_number\":\"QASAMPLE1-00\",\r\n   \"visit_number\":\"1111\",\r\n   \"session_id\":14282,\r\n   \"visit_start\":\"2022-09-21 00:00:00\",\r\n   \"visit_end\":\"2022-09-21 00:00:00\",\r\n   \"currency\":\"KES\",\r\n   \"doctor_name\":\"DR. Omondi\",\r\n   \"sp_id\":569,\r\n   \"diagnosis\":[\r\n      {\r\n         \"code\":\"A01.3\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Paratyphoid fever C\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"K02.4\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Odontoclasia\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"A06.1\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Chronic intestinal amoebiasis \",\r\n         \"is_primary\":true\r\n      }\r\n   ],\r\n   \"pre_authorization\":[\r\n      {\r\n         \"code\":\"P150\",\r\n         \"amount\":5000,\r\n         \"authorized_by\":\"Esther\",\r\n         \"message\":\"Authorized up to 5000 by Esther\"\r\n      }\r\n   ],\r\n   \"admission\":{\r\n      \"additional_info\":\"string\",\r\n      \"admission_date\":\"2021-01-01 00:00:00\",\r\n      \"admission_number\":\"string\",\r\n      \"discharge_date\":\"2021-01-01 00:00:00\",\r\n      \"discharge_summary\":\"string\"\r\n   },\r\n   \"invoices\":[\r\n      {\r\n         \"amount\":600,\r\n         \"gross_amount\":900,\r\n         \"invoice_date\":\"2022-02-16 00:00:00\",\r\n         \"invoice_number\":\"INV27API.14.9\",\r\n         \"invoice_ref_number\":\"INV27API.14.9\",\r\n         \"lines\":[\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":100,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"CONS-111\",\r\n               \"item_name\":\"CONSULTATION FEES\",\r\n               \"pre_authorization_code\":\"string\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Consultation\",\r\n               \"unit_price\":100\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":50,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST01878\",\r\n               \"item_name\":\"SYRUP ALLOPURINOL 100MG 30S\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":50\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":250,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST0792\",\r\n               \"item_name\":\"ETORICOXIB  560MG TABS\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":10,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":25\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":300,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-05003\",\r\n               \"item_name\":\"STOOL OC\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":300\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":200,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-058944\",\r\n               \"item_name\":\"Malaria Rapid  Test\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":200\r\n            }\r\n         ],\r\n         \"payment_modifiers\":[],\r\n         \"pool_number\":\"1\",\r\n         \"service_type\":\"Outpatient\"\r\n      }\r\n   ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/claim-status?invoiceNumber=Invoce1500835&visitNumber=67244",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "claim-status"
+          ],
+          "query": [
+            {
+              "key": "invoiceNumber",
+              "value": "Invoce1500835"
+            },
+            {
+              "key": "visitNumber",
+              "value": "67244"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Claim status",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"claim_code\":\"Invoce134\",\r\n   \"payer_code\":\"19190\",\r\n   \"payer_name\":\"AAR INSURANCE\",\r\n   \"medicalaid_code\":\"SAMPLE\",\r\n   \"amount\":600,\r\n   \"gross_amount\":900,\r\n   \"batch_number\":\"batch4\",\r\n   \"dispatch_date\":\"2022-09-21 00:00:00\",\r\n   \"patient_number\":\"3025\",\r\n   \"patient_name\":\"JOSEPH MAINA\",\r\n   \"location_code\":\"PHAR1\",\r\n   \"location_name\":\"PHARMACY1\",\r\n   \"scheme_code\":\"SAMPLEX2\",\r\n   \"scheme_name\":\"SAMPLE SCHEME\",\r\n   \"member_number\":\"QASAMPLE1-00\",\r\n   \"visit_number\":\"1111\",\r\n   \"session_id\":14282,\r\n   \"visit_start\":\"2022-09-21 00:00:00\",\r\n   \"visit_end\":\"2022-09-21 00:00:00\",\r\n   \"currency\":\"KES\",\r\n   \"doctor_name\":\"DR. Omondi\",\r\n   \"sp_id\":569,\r\n   \"diagnosis\":[\r\n      {\r\n         \"code\":\"A01.3\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Paratyphoid fever C\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"K02.4\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Odontoclasia\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"A06.1\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Chronic intestinal amoebiasis \",\r\n         \"is_primary\":true\r\n      }\r\n   ],\r\n   \"pre_authorization\":[\r\n      {\r\n         \"code\":\"P150\",\r\n         \"amount\":5000,\r\n         \"authorized_by\":\"Esther\",\r\n         \"message\":\"Authorized up to 5000 by Esther\"\r\n      }\r\n   ],\r\n   \"admission\":{\r\n      \"additional_info\":\"string\",\r\n      \"admission_date\":\"2021-01-01 00:00:00\",\r\n      \"admission_number\":\"string\",\r\n      \"discharge_date\":\"2021-01-01 00:00:00\",\r\n      \"discharge_summary\":\"string\"\r\n   },\r\n   \"invoices\":[\r\n      {\r\n         \"amount\":600,\r\n         \"gross_amount\":900,\r\n         \"invoice_date\":\"2022-02-16 00:00:00\",\r\n         \"invoice_number\":\"INV27API.14.9\",\r\n         \"invoice_ref_number\":\"INV27API.14.9\",\r\n         \"lines\":[\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":100,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"CONS-111\",\r\n               \"item_name\":\"CONSULTATION FEES\",\r\n               \"pre_authorization_code\":\"string\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Consultation\",\r\n               \"unit_price\":100\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":50,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST01878\",\r\n               \"item_name\":\"SYRUP ALLOPURINOL 100MG 30S\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":50\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":250,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST0792\",\r\n               \"item_name\":\"ETORICOXIB  560MG TABS\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":10,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":25\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":300,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-05003\",\r\n               \"item_name\":\"STOOL OC\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":300\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":200,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-058944\",\r\n               \"item_name\":\"Malaria Rapid  Test\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":200\r\n            }\r\n         ],\r\n         \"payment_modifiers\":[],\r\n         \"pool_number\":\"1\",\r\n         \"service_type\":\"Outpatient\"\r\n      }\r\n   ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://sl.smartapplicationsgroup.org:30508/api/claim-status?invoiceNumber=PRE-8341234&visitNumber=12346",
+          "protocol": "https",
+          "host": [
+            "sl",
+            "smartapplicationsgroup",
+            "org"
+          ],
+          "port": "30508",
+          "path": [
+            "api",
+            "claim-status"
+          ],
+          "query": [
+            {
+              "key": "invoiceNumber",
+              "value": "PRE-8341234"
+            },
+            {
+              "key": "visitNumber",
+              "value": "12346"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Diagnosis",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "03567f7c-4cbe-4e80-ad9b-9ee685f88619",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"diagnosis\": [\r\n\t\t{\r\n\t\t\t\"code\": \"CO1.19\",\r\n\t\t\t\"coding_standard\": \"icd 10\",\r\n\t\t\t\"is_added_with_claim\": \"True\",\r\n\t\t\t\"name\": \"COVID 19\",\r\n\t\t\t\"is_primary\": \"True\"\r\n\t\t}\r\n  ],\r\n  \"invoice_number\": \"DAIGNOSIS TEST001\",\r\n  \"member_number\": \"SAMPLETEST111\",\r\n  \"patient_number\": \"94517\",\r\n  \"session_id\": 29066,\r\n  \"visit_number\": \"291\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/clinic-record",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "clinic-record"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Close Session",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "03567f7c-4cbe-4e80-ad9b-9ee685f88619",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"diagnosis\": [\r\n\t\t{\r\n\t\t\t\"code\": \"CO1.19\",\r\n\t\t\t\"coding_standard\": \"icd 10\",\r\n\t\t\t\"is_added_with_claim\": \"True\",\r\n\t\t\t\"name\": \"COVID 19\",\r\n\t\t\t\"is_primary\": \"True\"\r\n\t\t}\r\n  ],\r\n  \"invoice_number\": \"DAIGNOSIS TEST001\",\r\n  \"member_number\": \"SAMPLETEST111\",\r\n  \"patient_number\": \"94517\",\r\n  \"session_id\": 29066,\r\n  \"visit_number\": \"291\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/clinic-record",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "clinic-record"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "-New Item Mapping",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "442e0691-c8fe-4664-94fc-6ae19723e741",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"claim_code\": \"PRE-834\",\r\n  \"payer_code\": \"19190\",\r\n  \"payer_name\": \"AAR INSURANCE\",\r\n  \"medicalaid_code\": \"SAMPLEA\",\r\n  \"amount\": 600,\r\n  \"gross_amount\": 900,\r\n  \"batch_number\": \"batch4\",\r\n  \"dispatch_date\": \"2022-09-21 00:00:00\",\r\n  \"patient_number\": \"TEST\",\r\n  \"patient_name\": \"JOSEPH MAINA\",\r\n  \"location_code\": \"PHAR1\",\r\n  \"location_name\": \"PHARMACY1\",\r\n  \"scheme_code\": \"SAMPLEX2\",\r\n  \"scheme_name\": \"SAMPLE SCHEME\",\r\n  \"member_number\": \"QASAMPLE1-00\",\r\n  \"visit_number\": \"TEST123\",\r\n  \"session_id\": 128294964,\r\n  \"visit_start\": \"2022-09-21 00:00:00\",\r\n  \"visit_end\": \"2022-09-21 00:00:00\",\r\n  \"currency\": \"KES\",\r\n  \"doctor_name\": \"DR. Omondi\",\r\n  \"sp_id\": 569,\r\n  \"diagnosis\": [\r\n    {\r\n      \"code\": \"A01.3\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Paratyphoid fever C\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"K02.4\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Odontoclasia\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"A06.1\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Chronic intestinal amoebiasis \",\r\n      \"is_primary\": true\r\n    }\r\n  ],\r\n  \"pre_authorization\": [\r\n    {\r\n      \"code\": \"P41110SAMPLEX2\",\r\n      \"amount\": 5000,\r\n      \"authorized_by\": \"Esther\",\r\n      \"message\": \"Authorized up to 5000 by Esther\"\r\n    }\r\n  ],\r\n  \"admission\": {\r\n    \"additional_info\": \"string\",\r\n    \"admission_date\": \"2021-01-01 00:00:00\",\r\n    \"admission_number\": \"string\",\r\n    \"discharge_date\": \"2021-01-01 00:00:00\",\r\n    \"discharge_summary\": \"string\"\r\n  },\r\n  \"invoices\": [\r\n    {\r\n      \"amount\": 600,\r\n      \"gross_amount\": 900,\r\n      \"invoice_date\": \"2022-02-16 00:00:00\",\r\n      \"invoice_number\": \"INV27API.14.9\",\r\n      \"invoice_ref_number\": \"INV27API.14.9\",\r\n      \"etims_number\": \"KRA123400000000000880000000009\",\r\n      \"etims_qrcode\": \"KRA00000000000000001\",\r\n      \"lines\": [\r\n    \r\n        {\r\n          \"additional_info\": \"string\",\r\n          \"amount\": 200,\r\n          \"charge_date\": \"2021-01-01\",\r\n          \"charge_time\": \"10:00:05\",\r\n          \"item_code\": \"LAB-058944\",\r\n          \"item_name\": \"Malaria Rapid  Test\",\r\n          \"pre_authorization_code\": \"P41110SAMPLEX2\",\r\n          \"quantity\": 1,\r\n          \"service_group\": \"Laboratory\",\r\n          \"unit_price\": 200\r\n        }\r\n      ],\r\n      \"payment_modifiers\": [],\r\n       \"pool_number\": \"1\",\r\n      \"service_type\": \"Outpatient\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://10.30.166.138:8500/api/claims?patientNumber=3767&sessionId=55",
+          "protocol": "http",
+          "host": [
+            "10",
+            "30",
+            "166",
+            "138"
+          ],
+          "port": "8500",
+          "path": [
+            "api",
+            "claims"
+          ],
+          "query": [
+            {
+              "key": "patientNumber",
+              "value": "3767"
+            },
+            {
+              "key": "sessionId",
+              "value": "55"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch SBB rules",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "442e0691-c8fe-4664-94fc-6ae19723e741",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"claim_code\": \"PRE-834\",\r\n  \"payer_code\": \"19190\",\r\n  \"payer_name\": \"AAR INSURANCE\",\r\n  \"medicalaid_code\": \"SAMPLEA\",\r\n  \"amount\": 600,\r\n  \"gross_amount\": 900,\r\n  \"batch_number\": \"batch4\",\r\n  \"dispatch_date\": \"2022-09-21 00:00:00\",\r\n  \"patient_number\": \"TEST\",\r\n  \"patient_name\": \"JOSEPH MAINA\",\r\n  \"location_code\": \"PHAR1\",\r\n  \"location_name\": \"PHARMACY1\",\r\n  \"scheme_code\": \"SAMPLEX2\",\r\n  \"scheme_name\": \"SAMPLE SCHEME\",\r\n  \"member_number\": \"QASAMPLE1-00\",\r\n  \"visit_number\": \"TEST123\",\r\n  \"session_id\": 128294964,\r\n  \"visit_start\": \"2022-09-21 00:00:00\",\r\n  \"visit_end\": \"2022-09-21 00:00:00\",\r\n  \"currency\": \"KES\",\r\n  \"doctor_name\": \"DR. Omondi\",\r\n  \"sp_id\": 569,\r\n  \"diagnosis\": [\r\n    {\r\n      \"code\": \"A01.3\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Paratyphoid fever C\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"K02.4\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Odontoclasia\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"A06.1\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Chronic intestinal amoebiasis \",\r\n      \"is_primary\": true\r\n    }\r\n  ],\r\n  \"pre_authorization\": [\r\n    {\r\n      \"code\": \"P41110SAMPLEX2\",\r\n      \"amount\": 5000,\r\n      \"authorized_by\": \"Esther\",\r\n      \"message\": \"Authorized up to 5000 by Esther\"\r\n    }\r\n  ],\r\n  \"admission\": {\r\n    \"additional_info\": \"string\",\r\n    \"admission_date\": \"2021-01-01 00:00:00\",\r\n    \"admission_number\": \"string\",\r\n    \"discharge_date\": \"2021-01-01 00:00:00\",\r\n    \"discharge_summary\": \"string\"\r\n  },\r\n  \"invoices\": [\r\n    {\r\n      \"amount\": 600,\r\n      \"gross_amount\": 900,\r\n      \"invoice_date\": \"2022-02-16 00:00:00\",\r\n      \"invoice_number\": \"INV27API.14.9\",\r\n      \"invoice_ref_number\": \"INV27API.14.9\",\r\n      \"etims_number\": \"KRA123400000000000880000000009\",\r\n      \"etims_qrcode\": \"KRA00000000000000001\",\r\n      \"lines\": [\r\n    \r\n        {\r\n          \"additional_info\": \"string\",\r\n          \"amount\": 200,\r\n          \"charge_date\": \"2021-01-01\",\r\n          \"charge_time\": \"10:00:05\",\r\n          \"item_code\": \"LAB-058944\",\r\n          \"item_name\": \"Malaria Rapid  Test\",\r\n          \"pre_authorization_code\": \"P41110SAMPLEX2\",\r\n          \"quantity\": 1,\r\n          \"service_group\": \"Laboratory\",\r\n          \"unit_price\": 200\r\n        }\r\n      ],\r\n      \"payment_modifiers\": [],\r\n       \"pool_number\": \"1\",\r\n      \"service_type\": \"Outpatient\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://10.30.166.138:8500/api/claims?patientNumber=3767&sessionId=55",
+          "protocol": "http",
+          "host": [
+            "10",
+            "30",
+            "166",
+            "138"
+          ],
+          "port": "8500",
+          "path": [
+            "api",
+            "claims"
+          ],
+          "query": [
+            {
+              "key": "patientNumber",
+              "value": "3767"
+            },
+            {
+              "key": "sessionId",
+              "value": "55"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Request-Pre-Auth",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "442e0691-c8fe-4664-94fc-6ae19723e741",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"claim_code\": \"PRE-834\",\r\n  \"payer_code\": \"19190\",\r\n  \"payer_name\": \"AAR INSURANCE\",\r\n  \"medicalaid_code\": \"SAMPLEA\",\r\n  \"amount\": 600,\r\n  \"gross_amount\": 900,\r\n  \"batch_number\": \"batch4\",\r\n  \"dispatch_date\": \"2022-09-21 00:00:00\",\r\n  \"patient_number\": \"TEST\",\r\n  \"patient_name\": \"JOSEPH MAINA\",\r\n  \"location_code\": \"PHAR1\",\r\n  \"location_name\": \"PHARMACY1\",\r\n  \"scheme_code\": \"SAMPLEX2\",\r\n  \"scheme_name\": \"SAMPLE SCHEME\",\r\n  \"member_number\": \"QASAMPLE1-00\",\r\n  \"visit_number\": \"TEST123\",\r\n  \"session_id\": 128294964,\r\n  \"visit_start\": \"2022-09-21 00:00:00\",\r\n  \"visit_end\": \"2022-09-21 00:00:00\",\r\n  \"currency\": \"KES\",\r\n  \"doctor_name\": \"DR. Omondi\",\r\n  \"sp_id\": 569,\r\n  \"diagnosis\": [\r\n    {\r\n      \"code\": \"A01.3\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Paratyphoid fever C\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"K02.4\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Odontoclasia\",\r\n      \"is_primary\": true\r\n    },\r\n    {\r\n      \"code\": \"A06.1\",\r\n      \"coding_standard\": \"ICD10\",\r\n      \"is_added_with_claim\": true,\r\n      \"name\": \"Chronic intestinal amoebiasis \",\r\n      \"is_primary\": true\r\n    }\r\n  ],\r\n  \"pre_authorization\": [\r\n    {\r\n      \"code\": \"P41110SAMPLEX2\",\r\n      \"amount\": 5000,\r\n      \"authorized_by\": \"Esther\",\r\n      \"message\": \"Authorized up to 5000 by Esther\"\r\n    }\r\n  ],\r\n  \"admission\": {\r\n    \"additional_info\": \"string\",\r\n    \"admission_date\": \"2021-01-01 00:00:00\",\r\n    \"admission_number\": \"string\",\r\n    \"discharge_date\": \"2021-01-01 00:00:00\",\r\n    \"discharge_summary\": \"string\"\r\n  },\r\n  \"invoices\": [\r\n    {\r\n      \"amount\": 600,\r\n      \"gross_amount\": 900,\r\n      \"invoice_date\": \"2022-02-16 00:00:00\",\r\n      \"invoice_number\": \"INV27API.14.9\",\r\n      \"invoice_ref_number\": \"INV27API.14.9\",\r\n      \"etims_number\": \"KRA123400000000000880000000009\",\r\n      \"etims_qrcode\": \"KRA00000000000000001\",\r\n      \"lines\": [\r\n    \r\n        {\r\n          \"additional_info\": \"string\",\r\n          \"amount\": 200,\r\n          \"charge_date\": \"2021-01-01\",\r\n          \"charge_time\": \"10:00:05\",\r\n          \"item_code\": \"LAB-058944\",\r\n          \"item_name\": \"Malaria Rapid  Test\",\r\n          \"pre_authorization_code\": \"P41110SAMPLEX2\",\r\n          \"quantity\": 1,\r\n          \"service_group\": \"Laboratory\",\r\n          \"unit_price\": 200\r\n        }\r\n      ],\r\n      \"payment_modifiers\": [],\r\n       \"pool_number\": \"1\",\r\n      \"service_type\": \"Outpatient\"\r\n    }\r\n  ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://10.30.166.138:8500/api/claims?patientNumber=3767&sessionId=55",
+          "protocol": "http",
+          "host": [
+            "10",
+            "30",
+            "166",
+            "138"
+          ],
+          "port": "8500",
+          "path": [
+            "api",
+            "claims"
+          ],
+          "query": [
+            {
+              "key": "patientNumber",
+              "value": "3767"
+            },
+            {
+              "key": "sessionId",
+              "value": "55"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch-Pre-Auth feedback",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"claim_code\":\"Invoce134\",\r\n   \"payer_code\":\"19190\",\r\n   \"payer_name\":\"AAR INSURANCE\",\r\n   \"medicalaid_code\":\"SAMPLE\",\r\n   \"amount\":600,\r\n   \"gross_amount\":900,\r\n   \"batch_number\":\"batch4\",\r\n   \"dispatch_date\":\"2022-09-21 00:00:00\",\r\n   \"patient_number\":\"3025\",\r\n   \"patient_name\":\"JOSEPH MAINA\",\r\n   \"location_code\":\"PHAR1\",\r\n   \"location_name\":\"PHARMACY1\",\r\n   \"scheme_code\":\"SAMPLEX2\",\r\n   \"scheme_name\":\"SAMPLE SCHEME\",\r\n   \"member_number\":\"QASAMPLE1-00\",\r\n   \"visit_number\":\"1111\",\r\n   \"session_id\":14282,\r\n   \"visit_start\":\"2022-09-21 00:00:00\",\r\n   \"visit_end\":\"2022-09-21 00:00:00\",\r\n   \"currency\":\"KES\",\r\n   \"doctor_name\":\"DR. Omondi\",\r\n   \"sp_id\":569,\r\n   \"diagnosis\":[\r\n      {\r\n         \"code\":\"A01.3\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Paratyphoid fever C\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"K02.4\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Odontoclasia\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"A06.1\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Chronic intestinal amoebiasis \",\r\n         \"is_primary\":true\r\n      }\r\n   ],\r\n   \"pre_authorization\":[\r\n      {\r\n         \"code\":\"P150\",\r\n         \"amount\":5000,\r\n         \"authorized_by\":\"Esther\",\r\n         \"message\":\"Authorized up to 5000 by Esther\"\r\n      }\r\n   ],\r\n   \"admission\":{\r\n      \"additional_info\":\"string\",\r\n      \"admission_date\":\"2021-01-01 00:00:00\",\r\n      \"admission_number\":\"string\",\r\n      \"discharge_date\":\"2021-01-01 00:00:00\",\r\n      \"discharge_summary\":\"string\"\r\n   },\r\n   \"invoices\":[\r\n      {\r\n         \"amount\":600,\r\n         \"gross_amount\":900,\r\n         \"invoice_date\":\"2022-02-16 00:00:00\",\r\n         \"invoice_number\":\"INV27API.14.9\",\r\n         \"invoice_ref_number\":\"INV27API.14.9\",\r\n         \"lines\":[\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":100,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"CONS-111\",\r\n               \"item_name\":\"CONSULTATION FEES\",\r\n               \"pre_authorization_code\":\"string\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Consultation\",\r\n               \"unit_price\":100\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":50,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST01878\",\r\n               \"item_name\":\"SYRUP ALLOPURINOL 100MG 30S\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":50\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":250,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST0792\",\r\n               \"item_name\":\"ETORICOXIB  560MG TABS\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":10,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":25\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":300,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-05003\",\r\n               \"item_name\":\"STOOL OC\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":300\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":200,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-058944\",\r\n               \"item_name\":\"Malaria Rapid  Test\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":200\r\n            }\r\n         ],\r\n         \"payment_modifiers\":[],\r\n         \"pool_number\":\"1\",\r\n         \"service_type\":\"Outpatient\"\r\n      }\r\n   ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/claim-status?invoiceNumber=Invoce1500835&visitNumber=67244",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "claim-status"
+          ],
+          "query": [
+            {
+              "key": "invoiceNumber",
+              "value": "Invoce1500835"
+            },
+            {
+              "key": "visitNumber",
+              "value": "67244"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Claim Endpoint",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2e765c62-62ee-44d3-bca9-aa7c3653aa52",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n   \"claim_code\":\"Invoce134\",\r\n   \"payer_code\":\"19190\",\r\n   \"payer_name\":\"AAR INSURANCE\",\r\n   \"medicalaid_code\":\"SAMPLE\",\r\n   \"amount\":600,\r\n   \"gross_amount\":900,\r\n   \"batch_number\":\"batch4\",\r\n   \"dispatch_date\":\"2022-09-21 00:00:00\",\r\n   \"patient_number\":\"3025\",\r\n   \"patient_name\":\"JOSEPH MAINA\",\r\n   \"location_code\":\"PHAR1\",\r\n   \"location_name\":\"PHARMACY1\",\r\n   \"scheme_code\":\"SAMPLEX2\",\r\n   \"scheme_name\":\"SAMPLE SCHEME\",\r\n   \"member_number\":\"QASAMPLE1-00\",\r\n   \"visit_number\":\"1111\",\r\n   \"session_id\":14282,\r\n   \"visit_start\":\"2022-09-21 00:00:00\",\r\n   \"visit_end\":\"2022-09-21 00:00:00\",\r\n   \"currency\":\"KES\",\r\n   \"doctor_name\":\"DR. Omondi\",\r\n   \"sp_id\":569,\r\n   \"diagnosis\":[\r\n      {\r\n         \"code\":\"A01.3\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Paratyphoid fever C\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"K02.4\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Odontoclasia\",\r\n         \"is_primary\":true\r\n      },\r\n      {\r\n         \"code\":\"A06.1\",\r\n         \"coding_standard\":\"ICD10\",\r\n         \"is_added_with_claim\":true,\r\n         \"name\":\"Chronic intestinal amoebiasis \",\r\n         \"is_primary\":true\r\n      }\r\n   ],\r\n   \"pre_authorization\":[\r\n      {\r\n         \"code\":\"P150\",\r\n         \"amount\":5000,\r\n         \"authorized_by\":\"Esther\",\r\n         \"message\":\"Authorized up to 5000 by Esther\"\r\n      }\r\n   ],\r\n   \"admission\":{\r\n      \"additional_info\":\"string\",\r\n      \"admission_date\":\"2021-01-01 00:00:00\",\r\n      \"admission_number\":\"string\",\r\n      \"discharge_date\":\"2021-01-01 00:00:00\",\r\n      \"discharge_summary\":\"string\"\r\n   },\r\n   \"invoices\":[\r\n      {\r\n         \"amount\":600,\r\n         \"gross_amount\":900,\r\n         \"invoice_date\":\"2022-02-16 00:00:00\",\r\n         \"invoice_number\":\"INV27API.14.9\",\r\n         \"invoice_ref_number\":\"INV27API.14.9\",\r\n         \"lines\":[\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":100,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"CONS-111\",\r\n               \"item_name\":\"CONSULTATION FEES\",\r\n               \"pre_authorization_code\":\"string\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Consultation\",\r\n               \"unit_price\":100\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":50,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST01878\",\r\n               \"item_name\":\"SYRUP ALLOPURINOL 100MG 30S\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":50\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":250,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"ST0792\",\r\n               \"item_name\":\"ETORICOXIB  560MG TABS\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":10,\r\n               \"service_group\":\"Pharmacy\",\r\n               \"unit_price\":25\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":300,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-05003\",\r\n               \"item_name\":\"STOOL OC\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":300\r\n            },\r\n            {\r\n               \"additional_info\":\"string\",\r\n               \"amount\":200,\r\n               \"charge_date\":\"2021-01-01\",\r\n               \"charge_time\":\"10:00:05\",\r\n               \"item_code\":\"LAB-058944\",\r\n               \"item_name\":\"Malaria Rapid  Test\",\r\n               \"pre_authorization_code\":\"001\",\r\n               \"quantity\":1,\r\n               \"service_group\":\"Laboratory\",\r\n               \"unit_price\":200\r\n            }\r\n         ],\r\n         \"payment_modifiers\":[],\r\n         \"pool_number\":\"1\",\r\n         \"service_type\":\"Outpatient\"\r\n      }\r\n   ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/claim-status?invoiceNumber=Invoce1500835&visitNumber=67244",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "claim-status"
+          ],
+          "query": [
+            {
+              "key": "invoiceNumber",
+              "value": "Invoce1500835"
+            },
+            {
+              "key": "visitNumber",
+              "value": "67244"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Close session",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "d09a0e7a-bb03-408f-bec3-e7810ddf0c17",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": []
+        },
+        "url": {
+          "raw": "https://data.smartapplicationsgroup.com/providerapi-dev/api/visit/22855/close-session",
+          "protocol": "https",
+          "host": [
+            "data",
+            "smartapplicationsgroup",
+            "com"
+          ],
+          "path": [
+            "providerapi-dev",
+            "api",
+            "visit",
+            "22855",
+            "close-session"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
